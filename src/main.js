@@ -138,11 +138,18 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   document.addEventListener('deposit-goal', async (e) => {
+    const amount = Number(e.detail.amount);
+    if (!Number.isFinite(amount) || amount <= 0) {
+      showToast('Ingresa un monto válido mayor a $0 COP.');
+      return;
+    }
+
     const goal = cachedGoals.find((g) => String(g.id) === String(e.detail.id));
     if (!goal) return;
 
     const wasCompleted = Number(goal.saved) >= Number(goal.target);
-    const newSaved = Math.min(Number(goal.target), Number(goal.saved) + e.detail.amount);
+    const newSaved = Math.min(Number(goal.target), Number(goal.saved) + amount);
+    const actualDeposited = newSaved - Number(goal.saved);
 
     try {
       await storageService.updateGoal(goal.id, { saved: newSaved });
@@ -152,7 +159,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         launchConfetti();
         showToast(`🎉 ¡Felicidades! Cumpliste tu meta: ${goal.name}`);
       } else {
-        showToast(`Abonaste $ ${e.detail.amount.toLocaleString('es-CO')} a "${goal.name}"`);
+        showToast(`Abonaste $ ${actualDeposited.toLocaleString('es-CO')} a "${goal.name}"`);
       }
     } catch (err) {
       showToast('Error al registrar el abono.');
