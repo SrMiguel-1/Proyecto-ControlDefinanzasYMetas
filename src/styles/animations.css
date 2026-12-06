@@ -1,0 +1,83 @@
+.coin-jar-widget {
+  position: relative;
+  width: 150px;
+  height: 185px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  margin: 0 auto;
+}
+
+.coin {
+  position: absolute;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fde047, #eab308);
+  color: #713f12;
+  font-weight: 700;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  animation: dropCoin 2.7s infinite ease-in;
+}
+
+.coin-1 { animation-delay: 0s; left: 48px; }
+.coin-2 { animation-delay: 0.9s; left: 64px; }
+.coin-3 { animation-delay: 1.8s; left: 56px; }
+
+@keyframes dropCoin {
+  0% { transform: translateY(0) scale(0.9); opacity: 0; }
+  20% { opacity: 1; }
+  75% { transform: translateY(105px) scale(1); opacity: 1; }
+  100% { transform: translateY(120px) scale(0.7); opacity: 0; }
+}
+
+.jar-body {
+  width: 84px;
+  height: 96px;
+  border: 3px solid var(--accent-strong);
+  border-radius: 12px 12px 22px 22px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-input);
+}
+
+.jar-lid {
+  width: 64px;
+  height: 8px;
+  background: var(--accent-strong);
+  margin: -3px auto 0;
+  border-radius: 4px;
+}
+
+.jar-coins-fill {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 38%;
+  background: linear-gradient(180deg, #facc15, #ca8a04);
+  opacity: 0.9;
+}
+
+@keyframes goalShine {
+  0% { box-shadow: 0 0 12px var(--accent), 0 0 24px var(--accent-soft); }
+  50% { box-shadow: 0 0 28px var(--accent-strong), 0 0 46px var(--accent); }
+  100% { box-shadow: 0 0 12px var(--accent), 0 0 24px var(--accent-soft); }
+}
+
+.goal-completed-glow {
+  border: 2px solid var(--accent-strong) !important;
+  animation: goalShine 2s infinite ease-in-out;
+}
+
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es" data-mode="light" data-accent="green">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Goals — Finanzas y Ahorro Inteligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <app-navbar></app-navbar>
+
+  <main id="app-content" class="container">
+    <!-- VISTA 1: INICIO -->
+    <section id="view-inicio" class="view-section active">
+      <header class="hero-header">
+        <div class="hero-text">
+          <span class="badge-pill">Tu espacio financiero</span>
+          <h1>Haz crecer tus metas, paso a paso</h1>
+          <p>Organiza tus ahorros, visualiza tus movimientos bancarios y cumple tus objetivos sin complicaciones.</p>
+          <button id="btn-open-goal-modal" class="btn-primary btn-lg">
+            <span>+</span> Nueva Meta / Ahorro
+          </button>
+        </div>
+
+        <div class="coin-jar-widget" aria-label="Animación de ahorro">
+          <div class="coin coin-1">$</div>
+          <div class="coin coin-2">$</div>
+          <div class="coin coin-3">$</div>
+          <div class="jar-body">
+            <div class="jar-lid"></div>
+            <div class="jar-coins-fill"></div>
+          </div>
+          <small class="muted-text" style="margin-top: 8px; font-weight: 600;">Ahorro constante</small>
+        </div>
+      </header>
+
+      <div class="bank-dashboard-grid">
+        <div class="card bank-balance-card">
+          <div class="card-header-row">
+            <span style="font-weight: 600;">Cuenta de Ahorros Conectada</span>
+            <button id="btn-sync-bank" class="btn-outline btn-sm">Sincronizar Banco</button>
+          </div>
+          <h2 id="total-balance-display">$ 450.000 COP</h2>
+          <p class="muted-text" id="bank-status-text">Conexión activa • Cajita de ahorro sincronizada</p>
+        </div>
+
+        <div class="card bank-movements-card">
+          <h3>Movimientos Recientes</h3>
+          <ul id="movements-list" class="movements-list"></ul>
+        </div>
+      </div>
+
+      <section class="editorial-section">
+        <article class="zigzag-row">
+          <div class="zigzag-text">
+            <h2>Control total en tiempo real</h2>
+            <p>Visualiza cada ingreso y gasto de tu cuenta conectada. Configura recordatorios diarios, semanales o mensuales para que nunca se te pase aportar a tus sueños.</p>
+          </div>
+          <div class="zigzag-media">
+            <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=700&q=80" alt="Crecimiento financiero y ahorro" loading="lazy" />
+          </div>
+        </article>
+
+        <article class="zigzag-row reverse">
+          <div class="zigzag-text">
+            <h2>Metas diseñadas a tu medida</h2>
+            <p>Ya sea un viaje, un equipo nuevo o tu fondo de emergencia, divide el monto total en cuotas manejables y celebra cada logro alcanzado con recompensas visuales.</p>
+          </div>
+          <div class="zigzag-media">
+            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=80" alt="Planificación de presupuesto y metas" loading="lazy" />
+          </div>
+        </article>
+      </section>
+    </section>
+
+    <!-- VISTA 2: MIS AHORROS / MIS METAS -->
+    <section id="view-metas" class="view-section">
+      <div class="section-top-bar">
+        <div>
+          <h1>Mis Ahorros y Metas</h1>
+          <p class="muted-text">Abona a tus objetivos y desbloquea la celebración al llegar al 100%.</p>
+        </div>
+        <button id="btn-open-goal-modal-2" class="btn-primary">+ Nueva Meta</button>
+      </div>
+      <div id="goals-grid" class="goals-grid"></div>
+    </section>
+
+    <!-- VISTA 3: CONSEJOS E HISTORIA DEL DINERO -->
+    <section id="view-consejos" class="view-section">
+      <h1 style="margin-bottom: 1.5rem;">Consejos e Historia del Dinero</h1>
+      <div class="editorial-section">
+        <article class="zigzag-row">
+          <div class="zigzag-text">
+            <h2>La regla del 50 / 30 / 20</h2>
+            <p>Destina el 50% de tus ingresos a necesidades básicas, el 30% a gustos personales y separa religiosamente el 20% para tus metas de ahorro apenas recibas dinero.</p>
+          </div>
+          <div class="zigzag-media">
+            <img src="https://images.unsplash.com/photo-1633158829585-23ba8f7c8caf?auto=format&fit=crop&w=700&q=80" alt="Monedas y planificación" loading="lazy" />
+          </div>
+        </article>
+        <article class="zigzag-row reverse">
+          <div class="zigzag-text">
+            <h2>Del trueque al dinero digital</h2>
+            <p>Hace más de 2,600 años surgieron las primeras monedas acuñadas en Lidia. Hoy, las billeteras digitales permiten automatizar el ahorro con un solo clic.</p>
+          </div>
+          <div class="zigzag-media">
+            <img src="https://images.unsplash.com/photo-1518458028785-8fbcd101ebb9?auto=format&fit=crop&w=700&q=80" alt="Historia del dinero y finanzas" loading="lazy" />
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VISTA 4: REGISTRO / INICIO DE SESIÓN -->
+    <section id="view-auth" class="view-section">
+      <div class="card auth-card">
+        <h2 id="auth-title">Crea tu cuenta en My Goals</h2>
+        <p class="muted-text" style="margin-bottom: 1rem;">Tus datos se protegen y nunca se exponen en código público.</p>
+        <form id="auth-form" novalidate>
+          <div class="form-group">
+            <label for="auth-nickname">Nombre o Apodo</label>
+            <input type="text" id="auth-nickname" placeholder="Ej. AlexAhorra" required />
+            <small id="nickname-error" class="error-text"></small>
+          </div>
+          <div class="form-group">
+            <label for="auth-email">Correo electrónico</label>
+            <input type="email" id="auth-email" placeholder="correo@ejemplo.com" required />
+          </div>
+          <div class="form-group">
+            <label for="auth-password">Contraseña</label>
+            <input type="password" id="auth-password" placeholder="Mínimo 6 caracteres" required minlength="6" />
+          </div>
+          <button type="submit" class="btn-primary w-100">Guardar e Ingresar</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página (Footer) -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h3>My Goals</h3>
+        <p class="muted-text">Planifica tus metas de ahorro, visualiza tus movimientos y construye hábitos financieros saludables paso a paso.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul class="footer-links">
+          <li><button type="button" data-footer-route="inicio">Inicio</button></li>
+          <li><button type="button" data-footer-route="metas">Mis Ahorros y Metas</button></li>
+          <li><button type="button" data-footer-route="consejos">Consejos e Historia</button></li>
+          <li><button type="button" data-footer-route="auth">Mi Cuenta</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Seguridad y Privacidad</h4>
+        <p class="muted-text">Tus credenciales se protegen mediante variables de entorno y almacenamiento local seguro. Sin conexión bancaria real en fase de prueba.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 My Goals. Todos los derechos reservados.</span>
+      <span>Desarrollado con Vanilla JS & Web Components</span>
+    </div>
+  </footer>
+
+  <goal-modal></goal-modal>
+
+  <dialog id="settings-dialog" class="glass-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Ajustes y Apariencia</h3>
+        <button id="btn-close-settings" class="btn-icon" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="settings-block">
+        <label>Modo de Pantalla</label>
+        <div class="toggle-group">
+          <button type="button" class="btn-mode" data-set-mode="light">☀️ Claro (Pastel)</button>
+          <button type="button" class="btn-mode" data-set-mode="dark">🌙 Oscuro (Intenso)</button>
+        </div>
+      </div>
+
+      <div class="settings-block">
+        <label>Color Personalizado</label>
+        <div class="color-swatches">
+          <button type="button" class="swatch swatch-red" data-set-accent="red" title="Rojo"></button>
+          <button type="button" class="swatch swatch-blue" data-set-accent="blue" title="Azul"></button>
+          <button type="button" class="swatch swatch-green" data-set-accent="green" title="Verde"></button>
+          <button type="button" class="swatch swatch-pink" data-set-accent="pink" title="Rosa"></button>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="settings-block account-actions">
+        <p id="current-user-label" class="muted-text" style="margin-bottom: 0.5rem;">Sesión: Invitado</p>
+        <button id="btn-go-auth" class="btn-outline w-100">Iniciar Sesión / Registro</button>
+        <button id="btn-logout" class="btn-outline w-100">Cerrar Sesión</button>
+        <button id="btn-delete-account" class="btn-danger w-100">Eliminar Cuenta y Datos</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast-container" class="toast-container"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
